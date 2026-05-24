@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Studio GLDN – Premium med spa in Vaughan offering spray tanning, laser hair removal, body sculpting, lymphatic drainage, postpartum recovery, and Kegel chair therapy. Customized wellness treatments.">
+    <title>Studio GLDN | Premium Med Spa Vaughan – Spray Tan, Laser & Body Sculpting</title>
+    <style>
+        :root {
+            --primary: #6a1b3a;      /* Deep burgundy / wine */
+            --primary-dark: #4e132b;
+            --accent: #d4af7a;        /* Soft rose gold / champagne */
+            --accent-light: #e2cba0;
+            --secondary-blush: #f5e6e8;
+            --light-bg: #fefaf7;
+            --gray-light: #f0ede8;
+            --text-dark: #2c2428;
+            --text-muted: #6b5a5e;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            display: block;
+            color: #e8cfd4;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0ece8;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(212,175,122,0.3);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(212,175,122,0.35);
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(106,27,58,0.88) 0%, rgba(78,19,43,0.85) 100%), url('https://studiogldn.ca/wp-content/uploads/2026/05/growing-tanned-woman.webp');
+            background-size: cover;
+            background-position: center 35%;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(212,175,122,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--primary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e8dfd8;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #e8dfd8;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e8dfd8;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e8dfd8;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #7a6a6e;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--accent);
+            background: #fef8f2;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e8dfd8;
+            font-size: 0.8rem;
+            color: #7a6a6e;
+        }
+        .contact-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e8dfd8;
+            box-shadow: var(--shadow-sm);
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .hero-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--primary);
+            color: #e8dfd8;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">Studio <span>GLDN</span><small>Vaughan's Premier Med Spa</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#treatments">Treatments</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#articles">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section with growing-tanned-woman image -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">✨ Advanced Body Treatments & Wellness</div>
+        <h1>Premium Spray Tans, Laser & Body Sculpting<br>in Vaughan</h1>
+        <p>Experience advanced, non-invasive treatments designed to enhance your natural beauty. Real results in a comfortable, modern setting.</p>
+        <a href="tel:+16475461433" class="btn" style="margin-top: 1.8rem;">📅 Book Your Consultation →</a>
+    </div>
+</section>
+
+<!-- First Image: Vaughan spray tanning (content image) -->
+<div class="container">
+    <img class="hero-image" src="https://studiogldn.ca/wp-content/uploads/2026/03/vaughan-spray-tanning.webp" alt="Professional spray tanning session at Studio GLDN Vaughan">
+    <p style="text-align: center; color: #7a6a6e; margin-top: 0.5rem; font-size: 0.85rem;">Custom spray tanning — flawless, natural glow for every skin tone</p>
+</div>
+
+<!-- Founder / About section -->
+<section id="about">
+    <div class="container">
+        <div class="feature-grid" style="gap: 3rem;">
+            <div class="feature-card" style="text-align: left; padding: 2rem;">
+                <i class="fas fa-crown" style="font-size: 2.5rem;"></i>
+                <h3 style="margin-top: 0.5rem;">Meet the Founder</h3>
+                <p>Certified beauty expert Stephanie turned her passion for helping clients feel confident into Studio GLDN at just 20 years old. What started as custom spray tanning grew into Vaughan's premier wellness destination through her unapologetic commitment to quality and strategic vision.</p>
+                <p style="margin-top: 1rem;">Now she leads a team of certified professionals who deliver advanced body and skincare treatments using premium products and state-of-the-art technology, creating a space where clients don't just look their best—they feel unstoppable.</p>
+            </div>
+            <div class="feature-card" style="text-align: left; padding: 2rem;">
+                <i class="fas fa-heart" style="font-size: 2.5rem;"></i>
+                <h3 style="margin-top: 0.5rem;">Our Philosophy</h3>
+                <p>Our approach is rooted in precision, safety, and the art of enhancement, ensuring that every treatment works in harmony with your natural beauty. Whether you are prepping for a milestone moment or simply investing in your daily confidence, we meet you where you are—and take you exactly where you want to be.</p>
+                <p style="margin-top: 1rem;"><strong>100% of treatments are fully customized</strong> to your unique features, goals, and lifestyle. No two faces, bodies, or glow journeys are the same.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Signature Treatments section -->
+<section id="treatments" class="container">
+    <h2 class="section-title">Our Signature Treatments</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-sun service-icon"></i><h3>Spray Tanning</h3><p>Flawless, custom glow tailored to your undertone. Never orange, never streaky — 100% natural finish.</p></div>
+        <div class="service-card"><i class="fas fa-baby-carriage service-icon"></i><h3>Postpartum Recovery</h3><p>Restore confidence with targeted postpartum care for core weakness, diastasis recti, and pelvic discomfort.</p></div>
+        <div class="service-card"><i class="fas fa-arrows-spin service-icon"></i><i class="fas fa-fire service-icon" style="margin-left: 0.5rem;"></i><h3>Body Sculpting</h3><p>Non-invasive contouring to smooth, tighten, and define with zero downtime.</p></div>
+        <div class="service-card"><i class="fas fa-tint service-icon"></i><h3>Lymphatic Drainage</h3><p>Gentle massage to reduce bloating, improve circulation, and refine your contour instantly.</p></div>
+        <div class="service-card"><i class="fas fa-laptop-house service-icon"></i><h3>Mobile Spray Tan</h3><p>Luxury spray tan delivered to your location for weddings, events, or home service.</p></div>
+        <div class="service-card"><i class="fas fa-gem service-icon"></i><h3>Face Rejuvenation</h3><p>Smoother, tighter, and more defined skin with non-invasive facial treatments.</p></div>
+        <div class="service-card"><i class="fas fa-leaf service-icon"></i><h3>Skin Treatments</h3><p>Targeted facials to restore glow, improve texture, and address specific skin goals.</p></div>
+        <div class="service-card"><i class="fas fa-chair service-icon"></i><h3>Kegel Chair Therapy</h3><p>Non-invasive pelvic floor strengthening for core strength, bladder control, and pelvic health.</p></div>
+        <div class="service-card"><i class="fas fa-bolt service-icon"></i><h3>Laser Hair Removal</h3><p>Long-term smoothness with safe, precision-based technology effective on all skin tones.</p></div>
+    </div>
+</section>
+
+<!-- Why choose us / stats -->
+<section class="container" style="background: #fef8f2; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">The Choice of Thousands</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-smile"></i><h3>100% Customized</h3><p>Every treatment is tailored to your unique features, goals, and lifestyle.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-star"></i><h3>4.9 ★ Average Rating</h3><p>Trusted by over 1,000 clients — Vaughan's most recommended wellness studio.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-calendar-check"></i><h3>Personalized Plans</h3><p>No standard menus — you receive a plan designed just for you.</p></div>
+    </div>
+</section>
+
+<!-- Second Image: Growing tanned woman (content image) -->
+<div class="container">
+    <img class="hero-image" src="https://studiogldn.ca/wp-content/uploads/2026/05/growing-tanned-woman.webp" alt="Radiant woman with sun-kissed spray tan glow">
+    <p style="text-align: center; color: #7a6a6e; margin-top: 0.5rem; font-size: 0.85rem;">Achieve your perfect sun-kissed glow — tailored to your unique undertone</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Wellness & Beauty Insights</h2>
+    
+<h1>Complete Guide to Laser Hair Removal in Vaughan: Advanced Skin Care, Safety, and Long-Term Results</h1>
+
+<p>Modern aesthetic treatments have transformed the way people approach personal grooming and skin care. One of the most popular and effective solutions today is <a href="https://studiogldn.ca/laser-hair-removal/"><strong>laser hair removal vaughan</strong></a>, a professional treatment designed to provide long-lasting hair reduction using advanced laser technology. Studio Gldn is known for offering safe, effective, and customized laser hair removal treatments that help clients achieve smooth, hair-free skin with minimal discomfort and long-term results.</p>
+
+<p>Laser hair removal has become a preferred alternative to traditional methods such as shaving, waxing, and threading, which require frequent maintenance and often lead to irritation or ingrown hairs.</p>
+
+<p>In Vaughan and surrounding areas, demand for professional laser hair removal services continues to grow as more individuals seek efficient and lasting solutions for unwanted hair.</p>
+
+<p>Studio Gldn provides advanced laser treatments tailored to different skin types, hair textures, and personal goals.</p>
+
+<h2>What Is Laser Hair Removal?</h2>
+
+<p>Laser hair removal is a non-invasive cosmetic procedure that uses concentrated light energy to target hair follicles.</p>
+
+<p>The pigment in the hair absorbs the laser energy, which damages the follicle and reduces future hair growth.</p>
+
+<p>Over multiple sessions, hair becomes finer, lighter, and significantly reduced in density.</p>
+
+<p>Studio Gldn uses modern laser technology designed for safety, precision, and effectiveness.</p>
+
+<h2>Why Choose Laser Hair Removal Over Traditional Methods?</h2>
+
+<p>Traditional hair removal methods such as shaving and waxing provide only temporary results.</p>
+
+<p>Shaving often leads to razor burns, cuts, and fast regrowth, while waxing can be painful and time-consuming.</p>
+
+<p>Laser hair removal offers long-term reduction, saving both time and effort.</p>
+
+<p>Studio Gldn provides professional treatments that deliver smoother and longer-lasting results.</p>
+
+<h2>How Laser Hair Removal Works</h2>
+
+<p>The laser targets melanin (pigment) in the hair follicle.</p>
+
+<p>When the light energy is absorbed, it converts into heat, damaging the follicle and inhibiting future growth.</p>
+
+<p>Hair grows in cycles, so multiple sessions are required to treat all active follicles effectively.</p>
+
+<p>Studio Gldn customizes treatment plans based on hair growth cycles and skin type.</p>
+
+<h2>Areas Treated with Laser Hair Removal</h2>
+
+<p>Laser hair removal can be performed on nearly all areas of the body.</p>
+
+<p>Common treatment areas include the face, underarms, legs, arms, bikini area, and back.</p>
+
+<p>It is also effective for smaller areas such as the upper lip and chin.</p>
+
+<p>Studio Gldn provides full-body and targeted treatment options for clients in Vaughan.</p>
+
+<h2>Benefits of Laser Hair Removal</h2>
+
+<p>Laser hair removal offers multiple advantages over traditional methods.</p>
+
+<p>It provides long-lasting results, reducing the need for constant maintenance.</p>
+
+<p>It helps minimize ingrown hairs, irritation, and skin redness.</p>
+
+<p>Studio Gldn focuses on delivering smooth, even-toned skin with professional care.</p>
+
+<h2>Is Laser Hair Removal Safe?</h2>
+
+<p>When performed by trained professionals, laser hair removal is considered a safe and effective procedure.</p>
+
+<p>Modern laser systems are designed with cooling technology to minimize discomfort and protect the skin.</p>
+
+<p>Proper assessment ensures that the treatment is suitable for different skin tones and hair types.</p>
+
+<p>Studio Gldn prioritizes safety and uses advanced equipment for all treatments.</p>
+
+<h2>What to Expect During a Session</h2>
+
+<p>Each session begins with a consultation and skin assessment.</p>
+
+<p>The treatment area is cleaned, and protective eyewear is provided.</p>
+
+<p>The laser device is then applied to target hair follicles in controlled pulses.</p>
+
+<p>Studio Gldn ensures a comfortable and professional treatment experience.</p>
+
+<h2>How Many Sessions Are Needed?</h2>
+
+<p>Most clients require multiple sessions to achieve optimal results.</p>
+
+<p>Hair grows in cycles, so repeated treatments are necessary to target all follicles.</p>
+
+<p>Typically, 6 to 8 sessions are recommended depending on hair type and area.</p>
+
+<p>Studio Gldn designs personalized treatment plans for each client.</p>
+
+<h2>Aftercare and Recovery</h2>
+
+<p>After treatment, mild redness or sensitivity may occur but usually subsides quickly.</p>
+
+<p>It is important to avoid sun exposure and use sunscreen on treated areas.</p>
+
+<p>Hydration and gentle skincare help improve recovery and results.</p>
+
+<p>Studio Gldn provides detailed aftercare instructions for all clients.</p>
+
+<h2>Who Is a Good Candidate?</h2>
+
+<p>Laser hair removal is suitable for most individuals seeking long-term hair reduction.</p>
+
+<p>It works best on darker hair due to pigment absorption, but advancements now allow treatment for a wider range of skin tones.</p>
+
+<p>A consultation helps determine suitability and expected results.</p>
+
+<p>Studio Gldn offers personalized assessments for every client.</p>
+
+<h2>Common Myths About Laser Hair Removal</h2>
+
+<p>One common myth is that laser hair removal is extremely painful.</p>
+
+<p>In reality, most clients describe the sensation as mild and tolerable.</p>
+
+<p>Another myth is that results are immediate, but hair reduction occurs gradually over time.</p>
+
+<p>Studio Gldn helps clients understand realistic expectations before treatment.</p>
+
+<h2>Laser Hair Removal vs Waxing</h2>
+
+<p>Waxing removes hair from the root but requires frequent maintenance every few weeks.</p>
+
+<p>Laser hair removal reduces regrowth over time, leading to long-term savings and convenience.</p>
+
+<p>Waxing can also cause irritation and ingrown hairs, while laser treatment reduces these issues.</p>
+
+<p>Studio Gldn provides a more permanent alternative to waxing.</p>
+
+<h2>Technological Advancements in Laser Treatments</h2>
+
+<p>Modern laser systems include cooling technology and precision targeting for improved comfort.</p>
+
+<p>Advanced devices allow treatment of different skin types with greater safety.</p>
+
+<p>These innovations improve results while reducing downtime and discomfort.</p>
+
+<p>Studio Gldn uses up-to-date laser technology for optimal outcomes.</p>
+
+<h2>Importance of Professional Treatment</h2>
+
+<p>Professional laser hair removal ensures safety, effectiveness, and long-term success.</p>
+
+<p>Improper use of laser devices can lead to skin damage or uneven results.</p>
+
+<p>Certified technicians understand how to adjust settings based on individual needs.</p>
+
+<p>Studio Gldn provides expert care with trained professionals.</p>
+
+<h2>Long-Term Results and Maintenance</h2>
+
+<p>After completing the recommended sessions, most clients experience significant and long-lasting hair reduction.</p>
+
+<p>Occasional maintenance sessions may be required to maintain results.</p>
+
+<p>Results improve over time as hair growth becomes finer and slower.</p>
+
+<p>Studio Gldn supports clients with long-term maintenance plans.</p>
+
+<h2>Psychological and Lifestyle Benefits</h2>
+
+<p>Laser hair removal not only improves physical appearance but also boosts confidence.</p>
+
+<p>It saves time spent on daily grooming routines.</p>
+
+<p>It allows individuals to feel more comfortable in their skin.</p>
+
+<p>Studio Gldn helps clients achieve both aesthetic and lifestyle improvements.</p>
+
+<h2>Cost Considerations</h2>
+
+<p>The cost of laser hair removal depends on treatment area, number of sessions, and individual needs.</p>
+
+<p>While initial investment may be higher, long-term savings on waxing and shaving products are significant.</p>
+
+<p>Many clients consider it a worthwhile investment in personal care.</p>
+
+<p>Studio Gldn offers competitive and transparent pricing options.</p>
+
+<h2>Why Choose Studio Gldn</h2>
+
+<p>Studio Gldn is a trusted provider of professional laser hair removal services in Vaughan.</p>
+
+<p>The clinic focuses on safety, comfort, and customized treatment plans.</p>
+
+<p>Its advanced technology ensures effective and long-lasting results.</p>
+
+<p>Studio Gldn is committed to helping clients achieve smooth, confident skin.</p>
+
+<h2>Conclusion</h2>
+
+<p>Laser hair removal is a modern, effective, and long-term solution for unwanted hair. With professional care and advanced technology, individuals can achieve smooth skin and reduced hair growth safely and efficiently.</p>
+
+<p>Studio Gldn provides expert laser hair removal services designed to deliver lasting results and enhanced confidence for clients in Vaughan and surrounding areas.</p>
+
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact Section with your provided address and contact details -->
+<section id="contact" class="container">
+    <h2 class="section-title">Visit Studio GLDN</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">Ready to glow? Book your consultation or ask us about custom treatment plans.</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:+16475461433" style="color: var(--accent);">(647) 546-1433</a></p>
+            <p><strong>✉️ Email:</strong> <a href="mailto:info@studiogldn.ca" style="color: var(--accent);">info@studiogldn.ca</a></p>
+            <p><strong>📍 Studio Location:</strong> 9983 Keele St Unit B5, Maple, ON L6A 1P6, Canada</p>
+            <p><strong>⏰ Hours:</strong> By appointment — contact us to book your visit</p>
+            <p><strong>✨ Mobile spray tan services available across Vaughan & GTA</strong></p>
+        </div>
+        <a href="tel:+16475461433" class="btn">📞 Call to Book</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.4661717818563!2d-79.5208333!3d43.8361111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2e8f8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2s9983%20Keele%20St%20Unit%20B5%2C%20Maple%2C%20ON%20L6A%201P6!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Studio GLDN</h4>
+                <p>Vaughan's premier med spa offering advanced body treatments, spray tanning, laser hair removal, and postpartum recovery. Where science meets self-care.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Treatments</h4>
+                <p>Spray Tanning • Body Sculpting • Lymphatic Drainage • Laser Hair Removal • Postpartum Recovery • Kegel Chair • Facials • Mobile Services</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>📞 (647) 546-1433</p>
+                <p>✉️ info@studiogldn.ca</p>
+                <p>📍 9983 Keele St Unit B5, Maple, ON</p>
+                <p>🔹 By appointment only • Mobile available</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Studio GLDN — Beauty, wellness, and confidence redefined.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
